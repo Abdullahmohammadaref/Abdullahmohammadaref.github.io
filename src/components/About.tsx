@@ -37,62 +37,54 @@ export default function About() {
       </svg>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="md:grid md:grid-cols-12 md:gap-10 items-start">
-          {/* Left Column: Sticky Section Title */}
-          <div className="md:col-span-3 mb-8 md:mb-0 md:sticky md:top-24">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-baseline gap-1.5">
-              <span className="font-mono text-slate-400 font-normal text-base select-none">~/</span>About Me
-            </h2>
+        {/* Section Title on Top */}
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-baseline gap-1.5 mb-8">
+          <span className="font-mono text-slate-400 font-normal text-base select-none">~/</span>About Me
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          {/* Left Bold Punchline */}
+          <div className="md:col-span-5">
+            <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B192C] leading-tight">
+              Striving to own Projects end-to-end
+            </p>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed mt-4">
+              I enjoy working across the full software lifecycle—from backend systems, APIs, and frontend interfaces to building machine learning models and deploying them into production so real users can rely on them.
+            </p>
+            <p className="text-sm text-slate-600 leading-relaxed mt-3">
+              Currently pursuing my BSc in Computer Science at Gisma University of Applied Sciences.
+            </p>
           </div>
 
-          {/* Right Column: Content Flow */}
-          <div className="md:col-span-9">
-            {/* Intro Paragraph */}
-            <div className="max-w-3xl text-slate-700 space-y-3 leading-relaxed text-base">
-              <p>I am fascinated by leveraging data insights and modern software to solve complex real-world problems.</p>
-              <p>Currently pursuing my BSc in Computer Science degree at Gisma University of Applied Sciences.</p>
-              <p className="font-semibold text-slate-900">An agile engineer who thrives at:</p>
+          {/* Right 4 Concise Cards */}
+          <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="reveal-item stagger-1 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div className="font-mono text-xs text-slate-400 mb-1.5">[01]</div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Backend systems, relational data integrity, and clean APIs.
+              </p>
             </div>
 
-            {/* 4 Core Pillars Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
-              {/* Pillar 1 */}
-              <div className="reveal-item stagger-1 p-5 border border-slate-200 rounded-md bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-                <div className="font-mono text-xs text-slate-400 mb-2">[01] FULL-STACK ARCHITECTURE</div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Architecting full-stack web platforms and typed REST APIs with reactive UIs, secure auth flows, and automated testing.
-                </p>
-              </div>
-
-              {/* Pillar 2 */}
-              <div className="reveal-item stagger-2 p-5 border border-slate-200 rounded-md bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-                <div className="font-mono text-xs text-slate-400 mb-2">[02] CONCURRENT SYSTEMS & INTEGRITY</div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Building resilient backend services and concurrent systems with strict relational data integrity and clean OOP architecture.
-                </p>
-              </div>
-
-              {/* Pillar 3 */}
-              <div className="reveal-item stagger-3 p-5 border border-slate-200 rounded-md bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-                <div className="font-mono text-xs text-slate-400 mb-2">[03] MACHINE LEARNING PIPELINES</div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Designing end-to-end machine learning pipelines and statistical models that transform raw data into actionable predictive insights.
-                </p>
-              </div>
-
-              {/* Pillar 4 */}
-              <div className="reveal-item stagger-4 p-5 border border-slate-200 rounded-md bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-                <div className="font-mono text-xs text-slate-400 mb-2">[04] CLOUD & DEVOPS AUTOMATION</div>
-                <p className="text-sm text-slate-700 leading-relaxed">
-                  Containerizing services with Docker Compose and managing automated CI/CD deployments on Oracle Cloud (OCI).
-                </p>
-              </div>
+            <div className="reveal-item stagger-2 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div className="font-mono text-xs text-slate-400 mb-1.5">[02]</div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Responsive, typed frontend interfaces built for usability.
+              </p>
             </div>
 
-            {/* Opportunity Statement */}
-            <p className="reveal-item text-sm sm:text-base text-slate-700 leading-relaxed mt-8">
-              Actively exploring internship and working student opportunities to apply my skills in Data Engineering, Full-Stack Development, or Applied AI in real production environments. Feel free to reach out if your team is looking for an adaptive problem solver.
-            </p>
+            <div className="reveal-item stagger-3 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div className="font-mono text-xs text-slate-400 mb-1.5">[03]</div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Machine learning pipelines and models that turn data into features.
+              </p>
+            </div>
+
+            <div className="reveal-item stagger-4 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
+              <div className="font-mono text-xs text-slate-400 mb-1.5">[04]</div>
+              <p className="text-sm text-slate-700 leading-relaxed">
+                Dockerized deployments and CI/CD pipelines ready for users.
+              </p>
+            </div>
           </div>
         </div>
       </div>

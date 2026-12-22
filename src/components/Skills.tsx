@@ -19,18 +19,13 @@ export default function Skills() {
       </svg>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="md:grid md:grid-cols-12 md:gap-10 items-start">
-          {/* Left Column: Sticky Section Title */}
-          <div className="md:col-span-3 mb-8 md:mb-0 md:sticky md:top-24">
-            <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-baseline gap-1.5">
-              <span className="font-mono text-slate-400 font-normal text-base select-none">~/</span>Technical Skills
-            </h2>
-          </div>
+        {/* Section Title on Top */}
+        <h2 className="text-2xl font-bold text-slate-900 tracking-tight flex items-baseline gap-1.5 mb-8">
+          <span className="font-mono text-slate-400 font-normal text-base select-none">~/</span>Technical Skills
+        </h2>
 
-          {/* Right Column: Content Flow */}
-          <div className="md:col-span-9">
-            {/* 5 Categorized Panels (2 per row on md+, full width for the 5th) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* 5 Categorized Panels (2 per row on md+, full width for the 5th) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Category 1: Programming Languages */}
               <div className="reveal-item stagger-1 border border-slate-200 rounded-md p-6 bg-white hover:border-slate-300 transition-colors">
                 <h3 className="font-mono text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Programming Languages</h3>
@@ -159,8 +154,6 @@ export default function Skills() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
       </div>
     </section>
   );
