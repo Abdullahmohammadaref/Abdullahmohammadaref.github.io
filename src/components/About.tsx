@@ -59,28 +59,28 @@ export default function About() {
           {/* Right 4 Concise Cards */}
           <div className="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="reveal-item stagger-1 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-              <div className="font-mono text-xs text-slate-400 mb-1.5">[01]</div>
+              {/*<div className="font-mono text-xs text-slate-400 mb-1.5">[01]</div>*/}
               <p className="text-sm text-slate-700 leading-relaxed">
                 Backend systems, relational data integrity, and clean APIs.
               </p>
             </div>
 
             <div className="reveal-item stagger-2 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-              <div className="font-mono text-xs text-slate-400 mb-1.5">[02]</div>
+              {/*<div className="font-mono text-xs text-slate-400 mb-1.5">[02]</div>*/}
               <p className="text-sm text-slate-700 leading-relaxed">
                 Responsive, typed frontend interfaces built for usability.
               </p>
             </div>
 
             <div className="reveal-item stagger-3 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-              <div className="font-mono text-xs text-slate-400 mb-1.5">[03]</div>
+              {/*<div className="font-mono text-xs text-slate-400 mb-1.5">[03]</div>*/}
               <p className="text-sm text-slate-700 leading-relaxed">
                 Machine learning pipelines and models that turn data into features.
               </p>
             </div>
 
             <div className="reveal-item stagger-4 p-5 border border-slate-200 bg-[#FBFBFC] hover:border-slate-400 hover:-translate-y-0.5 hover:shadow-sm transition-all duration-200">
-              <div className="font-mono text-xs text-slate-400 mb-1.5">[04]</div>
+              {/*<div className="font-mono text-xs text-slate-400 mb-1.5">[04]</div>*/}
               <p className="text-sm text-slate-700 leading-relaxed">
                 Dockerized deployments and CI/CD pipelines ready for users.
               </p>
