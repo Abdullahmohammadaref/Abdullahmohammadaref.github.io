@@ -63,6 +63,7 @@ export default function Projects() {
                     src={project.imageUrl}
                     alt={project.title}
                     className="w-full h-full object-cover"
+                    style={{ objectPosition: project.slug === 'cars-resale-value-prediction' ? 'center top' : undefined }}
                   />
                 ) : (
                   <span className="font-mono text-[11px] text-slate-400">Image placeholder</span>

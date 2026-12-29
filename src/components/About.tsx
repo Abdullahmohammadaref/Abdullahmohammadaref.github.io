@@ -46,7 +46,7 @@ export default function About() {
           {/* Left Bold Punchline */}
           <div className="md:col-span-5">
             <p className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0B192C] leading-tight">
-              Striving to own Projects end-to-end
+              Striving to own projects end-to-end
             </p>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed mt-4">
               I enjoy working across the full software lifecycle—from backend systems, APIs, and frontend interfaces to building machine learning models and deploying them into production so real users can rely on them.
