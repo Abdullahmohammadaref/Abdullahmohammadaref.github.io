@@ -1,76 +1,67 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { EXPERIENCES, PROJECTS } from '../src/data/portfolioItems.ts';
-import { CASE_STUDIES } from '../src/data/caseStudies.ts';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const rootDir = resolve(__dirname, '..');
-
-function formatCaseStudy(study, card) {
-  const lines = [];
-  const heading = study?.title ?? card?.title ?? 'Untitled';
-  const slug = study?.slug ?? card?.slug ?? '';
-  lines.push(`### ${heading}`);
-  if (study?.statusLabel) {
-    lines.push(`> **Status:** ${study.statusLabel}`);
-  }
-  const meta = [];
-  if (card?.location) meta.push(card.location);
-  if (card?.date) meta.push(card.date);
-  if (meta.length) lines.push(`*${meta.join(' · ')}*`);
-
-  const tags = study?.tags ?? card?.tags ?? [];
-  if (tags.length) lines.push(`- **Tech:** ${tags.join(', ')}`);
-
-  const links = [];
-  if (study?.repoUrl) links.push(`[${study.repoLabel ?? 'Source Code'}](${study.repoUrl})`);
-  if (study?.secondaryRepoUrl) {
-    links.push(`[${study.secondaryRepoLabel ?? 'Secondary Repo'}](${study.secondaryRepoUrl})`);
-  }
-  if (study?.demoUrl) links.push(`[${study.demoLabel ?? 'Live Demo'}](${study.demoUrl})`);
-  if (study?.videoUrl) links.push(`[Watch Demo](${study.videoUrl})`);
-  if (slug) links.push(`[Page](https://abdullahmohammadaref.github.io/#${slug})`);
-  if (links.length) lines.push(`- **Links:** ${links.join(' | ')}`);
-
-  lines.push('');
-  lines.push(study?.hook ?? card?.hook ?? '');
-
-  if (study?.problemParagraphs?.length) {
-    lines.push('', '#### Problem', ...study.problemParagraphs.map((p) => `\n${p}`));
-  }
-  if (study?.buildParagraphs?.length) {
-    lines.push('', '#### Build', ...study.buildParagraphs.map((p) => `\n${p}`));
-  }
-  if (study?.highlights?.length) {
-    lines.push('', '#### Highlights');
-    for (const h of study.highlights) {
-      lines.push(`- **${h.index} — ${h.title}:** ${h.body}`);
+export function buildPortfolioMarkdown(experiences, projects, caseStudies) {
+  function formatCaseStudy(study, card) {
+    const lines = [];
+    const heading = study?.title ?? card?.title ?? 'Untitled';
+    const slug = study?.slug ?? card?.slug ?? '';
+    lines.push(`### ${heading}`);
+    if (study?.statusLabel) {
+      lines.push(`> **Status:** ${study.statusLabel}`);
     }
-  }
-  if (study?.decisions?.length) {
-    lines.push('', '#### Decisions');
-    for (const d of study.decisions) {
-      lines.push(`- **${d.index} — ${d.title}:** ${d.body}${d.tradeoff ? ` *(Trade-off: ${d.tradeoff})*` : ''}`);
+    const meta = [];
+    if (card?.location) meta.push(card.location);
+    if (card?.date) meta.push(card.date);
+    if (meta.length) lines.push(`*${meta.join(' · ')}*`);
+
+    const tags = study?.tags ?? card?.tags ?? [];
+    if (tags.length) lines.push(`- **Tech:** ${tags.join(', ')}`);
+
+    const links = [];
+    if (study?.repoUrl) links.push(`[${study.repoLabel ?? 'Source Code'}](${study.repoUrl})`);
+    if (study?.secondaryRepoUrl) {
+      links.push(`[${study.secondaryRepoLabel ?? 'Secondary Repo'}](${study.secondaryRepoUrl})`);
     }
-  }
-  if (study?.challenges?.length) {
-    lines.push('', '#### Challenges');
-    for (const c of study.challenges) {
-      lines.push(`- **${c.num} — ${c.title}:** ${c.body}`);
+    if (study?.demoUrl) links.push(`[${study.demoLabel ?? 'Live Demo'}](${study.demoUrl})`);
+    if (study?.videoUrl) links.push(`[Watch Demo](${study.videoUrl})`);
+    if (slug) links.push(`[Page](https://abdullahmohammadaref.github.io/#${slug})`);
+    if (links.length) lines.push(`- **Links:** ${links.join(' | ')}`);
+
+    lines.push('');
+    lines.push(study?.hook ?? card?.hook ?? '');
+
+    if (study?.problemParagraphs?.length) {
+      lines.push('', '#### Problem', ...study.problemParagraphs.map((p) => `\n${p}`));
     }
-  }
-  if (study?.nextSteps?.length) {
-    lines.push('', '#### Next');
-    for (const n of study.nextSteps) {
-      lines.push(`- **${n.num} — ${n.title}:** ${n.body}`);
+    if (study?.buildParagraphs?.length) {
+      lines.push('', '#### Build', ...study.buildParagraphs.map((p) => `\n${p}`));
     }
+    if (study?.highlights?.length) {
+      lines.push('', '#### Highlights');
+      for (const h of study.highlights) {
+        lines.push(`- **${h.index} — ${h.title}:** ${h.body}`);
+      }
+    }
+    if (study?.decisions?.length) {
+      lines.push('', '#### Decisions');
+      for (const d of study.decisions) {
+        lines.push(`- **${d.index} — ${d.title}:** ${d.body}${d.tradeoff ? ` *(Trade-off: ${d.tradeoff})*` : ''}`);
+      }
+    }
+    if (study?.challenges?.length) {
+      lines.push('', '#### Challenges');
+      for (const c of study.challenges) {
+        lines.push(`- **${c.num} — ${c.title}:** ${c.body}`);
+      }
+    }
+    if (study?.nextSteps?.length) {
+      lines.push('', '#### Next');
+      for (const n of study.nextSteps) {
+        lines.push(`- **${n.num} — ${n.title}:** ${n.body}`);
+      }
+    }
+
+    return lines.join('\n');
   }
 
-  return lines.join('\n');
-}
-
-export function buildPortfolioMarkdown() {
   const out = [
     '# Abdullah Mohammad Aref — Portfolio',
     '',
@@ -89,32 +80,22 @@ export function buildPortfolioMarkdown() {
     '',
   ];
 
-  for (const exp of EXPERIENCES) {
-    out.push(formatCaseStudy(CASE_STUDIES[exp.slug], exp), '', '---', '');
+  for (const exp of experiences) {
+    out.push(formatCaseStudy(caseStudies[exp.slug], exp), '', '---', '');
   }
 
-  const featured = PROJECTS.filter((p) => p.featured);
-  const more = PROJECTS.filter((p) => !p.featured);
+  const featured = projects.filter((p) => p.featured);
+  const more = projects.filter((p) => !p.featured);
 
   out.push('## Featured Projects', '');
   for (const proj of featured) {
-    out.push(formatCaseStudy(CASE_STUDIES[proj.slug], proj), '', '---', '');
+    out.push(formatCaseStudy(caseStudies[proj.slug], proj), '', '---', '');
   }
 
   out.push('## More Projects', '');
   for (const proj of more) {
-    out.push(formatCaseStudy(CASE_STUDIES[proj.slug], proj), '', '---', '');
+    out.push(formatCaseStudy(caseStudies[proj.slug], proj), '', '---', '');
   }
 
   return out.join('\n').trim() + '\n';
-}
-
-const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-if (isMain) {
-  const md = buildPortfolioMarkdown();
-  const distDir = resolve(rootDir, 'dist');
-  mkdirSync(distDir, { recursive: true });
-  writeFileSync(resolve(distDir, 'portfolio.md'), md, 'utf8');
-  writeFileSync(resolve(distDir, 'llms.txt'), md, 'utf8');
-  console.log(`Generated dist/portfolio.md and dist/llms.txt (${md.length} bytes)`);
 }
